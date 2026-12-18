@@ -61,7 +61,9 @@ body.services-page :focus-visible {
 #audiences,
 #individual-services,
 #organization-services,
-#enquiry {
+#enquiry,
+#university-teaching,
+#reviews {
   scroll-margin-top: 96px;
 }
 
@@ -509,12 +511,18 @@ body.services-page :focus-visible {
 
 .service-product-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-top: auto;
   padding-top: 1.4rem;
   border-top: 1px solid var(--services-line);
+}
+
+.service-product-footer--secondary {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
 }
 
 .service-product-footer > div {
@@ -534,9 +542,11 @@ body.services-page :focus-visible {
   font-size: 0.76rem;
 }
 
+.service-product-footer button,
 .service-product-footer a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
   min-height: 44px;
   padding: 0.75rem 1.35rem;
@@ -938,6 +948,322 @@ body.services-page:not(.theme-light) .services-form-status.is-success {
   border-color: rgba(190, 54, 54, 0.28);
 }
 
+/* Left-aligned closing enquiry section & 4-card organization grid */
+@media (min-width: 901px) {
+  body.services-page.redesign .services-card-grid--organization.is-grid-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body.services-page.redesign .services-enquiry-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.services-page.redesign .services-enquiry-intro {
+  position: static;
+  max-width: 760px;
+}
+
+body.services-page.redesign .services-contact-link {
+  margin-top: 2rem;
+}
+
+/* University teaching (merged from Courses) */
+body.services-page.redesign .university-teaching {
+  background: var(--paper);
+}
+
+body.services-page.redesign .course-reviews {
+  background: var(--canvas);
+}
+
+body.services-page.redesign .course-reviews .review-card,
+body.services-page.redesign .course-reviews .review-form {
+  background: var(--paper);
+}
+
+body.services-page.redesign .course-reviews .review-form input,
+body.services-page.redesign .course-reviews .review-form select,
+body.services-page.redesign .course-reviews .review-form textarea {
+  background: var(--canvas);
+}
+
+.university-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.4rem, 4.8vw, 4rem);
+}
+
+.university-heading h2 {
+  margin: 0;
+  color: var(--services-ink);
+  font-weight: 600;
+}
+
+.university-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: center;
+}
+
+.university-media {
+  margin: 0;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  border: 1px solid var(--services-line);
+  border-radius: var(--component-radius, 16px);
+}
+
+.university-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.university-copy > p:first-child {
+  margin: 0;
+  color: var(--services-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.university-copy h3 {
+  margin: 0.75rem 0 0;
+  color: var(--services-ink);
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.university-copy h4 {
+  margin: 0.85rem 0 0;
+  color: var(--services-ink);
+  font-weight: 500;
+}
+
+.university-copy > p:not(:first-child) {
+  max-width: 700px;
+  margin: 1.25rem 0 0;
+  color: var(--services-muted);
+}
+
+.university-copy dl {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--services-line);
+}
+
+.university-copy dl div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--services-line);
+}
+
+.university-copy dt {
+  color: var(--services-soft);
+}
+
+.university-copy dd {
+  margin: 0;
+  color: var(--services-ink);
+}
+
+/* Reviews (merged from Courses) */
+.reviews-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.reviews-heading h2 {
+  margin: 0;
+  color: var(--services-ink);
+  font-weight: 600;
+}
+
+.reviews-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.reviews-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  background: var(--paper, var(--services-card));
+  border: 1px solid var(--line, var(--services-line));
+  border-radius: var(--component-radius, 16px);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-card-top > span {
+  color: var(--services-soft);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.review-card-top > div {
+  display: flex;
+  gap: 0.2rem;
+  color: var(--services-ink);
+  font-size: 0.78rem;
+}
+
+.review-card blockquote {
+  margin: 1.75rem 0 0;
+  color: var(--services-ink);
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.review-card > p {
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+  color: var(--services-muted);
+}
+
+.review-form-heading > p {
+  margin: 0;
+  color: var(--services-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.review-form-heading h3 {
+  margin: 0.7rem 0 0;
+  color: var(--services-ink);
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.review-form-heading > span {
+  display: block;
+  max-width: 520px;
+  margin-top: 0.85rem;
+  color: var(--services-muted);
+}
+
+.review-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.review-form label {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.review-form label > span {
+  color: var(--services-muted);
+  font-weight: 600;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+  width: 100%;
+  color: var(--services-ink);
+  background: var(--canvas, var(--services-bg));
+  border: 1px solid var(--line, var(--services-line-strong));
+  border-radius: var(--control-radius, 8px);
+  font: inherit;
+}
+
+.review-form input,
+.review-form select {
+  min-height: 48px;
+  padding: 0 0.85rem;
+}
+
+.review-form textarea {
+  min-height: 132px;
+  padding: 0.85rem;
+  resize: vertical;
+}
+
+.review-form-message {
+  grid-column: 1 / -1;
+}
+
+.review-consent {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  margin-top: 1.2rem;
+}
+
+.review-consent input {
+  width: 18px;
+  min-height: 18px;
+  margin-top: 0.2rem;
+  padding: 0;
+  accent-color: var(--blue, var(--services-ink));
+}
+
+.review-form > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 52px;
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.5rem;
+  color: #fff;
+  background: var(--blue, var(--services-button-bg));
+  border: 1px solid var(--blue, var(--services-button-bg));
+  border-radius: var(--control-radius, 8px);
+  font-weight: 650;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.review-form > button:hover {
+  background: var(--blue-hover, var(--services-button-bg));
+  border-color: var(--blue-hover, var(--services-button-bg));
+  transform: translateY(-1px);
+}
+
+body.services-page.theme-dark .review-form > button {
+  border-color: #697287;
+}
+
+.review-form-status {
+  min-height: 1.2em;
+  margin: 0.85rem 0 0;
+  color: var(--services-muted);
+}
+
 /* Creative Studio disclosure */
 body.studio-modal-open {
   overflow: hidden;
@@ -1129,6 +1455,15 @@ body.studio-modal-open {
   .services-enquiry-intro {
     position: static;
   }
+
+  .university-layout,
+  .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .university-media {
+    max-width: 760px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1237,11 +1572,25 @@ body.studio-modal-open {
     font-size: 1.55rem;
   }
 
+  .services-card-grid--individual .service-product-footer button,
+  .services-card-grid--organization .service-product-footer button,
   .services-card-grid--individual .service-product-footer a,
   .services-card-grid--organization .service-product-footer a {
     min-height: 42px;
     padding: 0.7rem 1.25rem;
     font-size: 0.8rem;
+  }
+
+  .university-copy dl div {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .review-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form-message {
+    grid-column: auto;
   }
 
   .services-other-enquiry {

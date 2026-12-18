@@ -1092,3 +1092,11 @@ body.studio-modal-open {
     transition: none !important;
   }
 }
+
+body.research-page.redesign .research-profiles {
+  background: var(--paper);
+}
+
+body.research-page.redesign .research-profiles .research-profile-link {
+  background: var(--canvas);
+}

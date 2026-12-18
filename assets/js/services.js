@@ -24,6 +24,27 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.replace(`about.html${window.location.search}#hire`);
   }
 
+  const reviewForm = document.getElementById('course-review-form');
+  reviewForm?.addEventListener('submit', event => {
+    event.preventDefault();
+
+    if (!reviewForm.reportValidity()) return;
+
+    const formData = new FormData(reviewForm);
+    const name = String(formData.get('name') || '').trim();
+    const course = String(formData.get('course') || '').trim();
+    const rating = String(formData.get('rating') || '').trim();
+    const review = String(formData.get('review') || '').trim();
+    const subject = encodeURIComponent(`Review from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nCourse, service or event: ${course}\nRating: ${rating}/5\n\nReview:\n${review}\n\nPublication consent: Yes`
+    );
+    const status = reviewForm.querySelector('.review-form-status');
+
+    if (status) status.textContent = 'Opening your email app so you can send the review for verification…';
+    window.location.href = `mailto:brunomelicio.ai@gmail.com?subject=${subject}&body=${body}`;
+  });
+
   const studioDisclosure = document.getElementById('studio-disclosure');
   let studioTrigger = null;
 

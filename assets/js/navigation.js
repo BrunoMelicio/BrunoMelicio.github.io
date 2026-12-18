@@ -40,7 +40,7 @@
     document.querySelectorAll('.global-nav a, .mobile-dock a').forEach(link => {
       const href = link.getAttribute('href');
       const active = href === path || (href === '/' && path === '/index.html') ||
-        (href === '/learn.html' && /\/((courses|introduction-to-ai)\.html|blog\/)/.test(path));
+        (href === '/services.html' && /\/((courses|introduction-to-ai)\.html|blog\/)/.test(path));
       if (active) link.setAttribute('aria-current', 'page');
     });
     const setMenu = (open, trigger) => {

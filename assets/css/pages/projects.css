@@ -2,7 +2,7 @@
    PROJECTS — PREMIUM EDITORIAL SYSTEM
    ============================================ */
 
-body.projects-page {
+:is(body.projects-page, body.research-page) {
   --projects-bg: #000000;
   --projects-panel: #0a0a0a;
   --projects-card: #111111;
@@ -28,7 +28,7 @@ body.projects-page {
   color: var(--projects-ink);
 }
 
-body.projects-page.theme-light {
+:is(body.projects-page, body.research-page).theme-light {
   --projects-bg: #ffffff;
   --projects-panel: #f5f5f7;
   --projects-card: #ffffff;
@@ -729,7 +729,7 @@ body.projects-page :focus-visible {
   transition: background 180ms ease, transform 180ms ease;
 }
 
-body.projects-page.theme-light .project-recruiting-callout-action {
+:is(body.projects-page, body.research-page).theme-light .project-recruiting-callout-action {
   background: rgba(0, 0, 0, 0.06);
 }
 
@@ -871,14 +871,14 @@ body.projects-page.theme-light .project-recruiting-callout-action {
   transform: translate(2px, -2px);
 }
 
-body.projects-page.theme-light .project-card-demo-btn {
+:is(body.projects-page, body.research-page).theme-light .project-card-demo-btn {
   background: #dc2626;
   color: #ffffff;
   border-color: #b91c1c;
   box-shadow: 0 4px 14px rgba(220, 38, 38, 0.22);
 }
 
-body.projects-page.theme-light .project-card-demo-btn:hover {
+:is(body.projects-page, body.research-page).theme-light .project-card-demo-btn:hover {
   background: #b91c1c;
   border-color: #991b1b;
   color: #ffffff;
@@ -928,14 +928,14 @@ body.projects-page.theme-light .project-card-demo-btn:hover {
   transform: translate(2px, -2px);
 }
 
-body.projects-page.theme-light .project-card-primary-btn {
+:is(body.projects-page, body.research-page).theme-light .project-card-primary-btn {
   background: #111113;
   color: #ffffff;
   border-color: #111113;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 
-body.projects-page.theme-light .project-card-primary-btn:hover {
+:is(body.projects-page, body.research-page).theme-light .project-card-primary-btn:hover {
   background: #27272a;
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
